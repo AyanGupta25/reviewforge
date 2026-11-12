@@ -1,0 +1,25 @@
+# ReviewForge local files and generated artifacts
+.venv/
+.upstream/
+.github/legacy/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.vscode/
+.DS_Store
+build/
+dist/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.aws/
+.ssh/
+*.pem
+*.p12
+*.pfx
+evaluation-live/
+evaluation-offline/
+first-live-review.*

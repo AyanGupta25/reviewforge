@@ -1,0 +1,9 @@
+include LICENSE.txt UPSTREAM_NOTICES.md README.md CONTRIBUTING.md HISTORY.md
+recursive-include docs *.md
+recursive-include tests *.py *.json
+prune .upstream
+prune .venv
+prune build
+prune dist
+global-exclude *.pyc
+global-exclude .DS_Store

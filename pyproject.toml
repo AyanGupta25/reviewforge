@@ -1,0 +1,45 @@
+# Modified for the ReviewForge distribution; see UPSTREAM_NOTICES.md.
+[project]
+name = "reviewforge"
+version = "0.1.0"
+description = "Read-only AI pull request reviews with grounded findings and coverage reports"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE.txt", "UPSTREAM_NOTICES.md"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python",
+    "Topic :: Software Development",
+]
+requires-python = ">=3.11,<3.15"
+dynamic = ["dependencies", "optional-dependencies"]
+
+[project.scripts]
+reviewforge = "reviewforge.cli:main"
+
+[tool.setuptools.dynamic]
+dependencies = { file = "requirements.txt" }
+
+[tool.setuptools.dynamic.optional-dependencies]
+dev = { file = "requirements/requirements-dev.txt" }
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["reviewforge", "reviewforge.*"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.codespell]
+skip = ".venv/*,.upstream/*,tests/fixtures/*"
+write-changes = true
