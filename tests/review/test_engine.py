@@ -80,6 +80,14 @@ def test_invalid_locations_cannot_be_clean_review(changed, overrides):
         '{"findings":null}',
         "x" * 1048577,
     ],
+    ids=[
+        "non-json",
+        "extra-field",
+        "duplicate-key",
+        "invalid-finding",
+        "null-findings",
+        "oversized",
+    ],
 )
 def test_one_schema_repair_then_failure(changed, invalid):
     report, provider = run(changed, [invalid, invalid])
