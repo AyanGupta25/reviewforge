@@ -125,6 +125,8 @@ def main():
         if report_path.exists():
             report = json.loads(report_path.read_text(encoding="utf-8"))
             write_output(output / "review.md", render(report, "markdown"))
+            # Render the same report to logs without another model request.
+            print(render(report, "terminal"), flush=True)
     except Exception:
         # SDK/GitHub exceptions may embed authorization headers or PR-controlled data.
         print(

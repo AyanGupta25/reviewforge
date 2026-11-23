@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review committed changes. Inspect grounded findings and review coverage with ReviewForge."
+    />
+    <title>ReviewForge · Review workspace</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/"
+        ><span class="brand-icon">rf</span>ReviewForge</a
+      >
+      <div class="workspace-label">DEVELOPER WORKSPACE</div>
+      <button class="nav-item active" id="nav-reviews">
+        <span>▤</span> Code reviews
+      </button>
+      <button class="nav-item" id="nav-demo">
+        <span>◇</span> Explore demo
+      </button>
+      <div class="side-note">
+        <span class="tiny-label">BUILT FOR YOUR WORKFLOW</span>
+        <p>From code changes<br />to clearer decisions.</p>
+        <span>Grounded findings.<br />Visible coverage. Your call.</span>
+      </div>
+      <div class="workspace-footer">
+        <span class="avatar">RF</span>
+        <div>Team workspace<small id="access-state">Preview mode</small></div>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <span
+          >Workspace <span class="slash">/</span>
+          <strong>Code reviews</strong></span
+        >
+        <div class="header-actions">
+          <span class="pill">Read-only analysis</span
+          ><button id="auth-button" class="subtle">Sign in</button>
+        </div>
+      </header>
+      <main>
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">A SECOND PAIR OF EYES</div>
+            <h1>Review with confidence.</h1>
+            <p>
+              Concrete findings. Clear evidence. Every change accounted for.
+            </p>
+          </div>
+          <button id="open-demo" class="secondary">View example report</button>
+        </section>
+        <div
+          id="notice"
+          class="notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+        <section class="panel new-review">
+          <div class="panel-heading">
+            <span class="section-icon">⌘</span>
+            <div>
+              <h2>Start a review</h2>
+              <p>Turn a pull request into an actionable report.</p>
+            </div>
+          </div>
+          <form id="review-form">
+            <label for="pr-url">GitHub pull request URL</label>
+            <div class="input-row">
+              <input
+                id="pr-url"
+                type="url"
+                required
+                placeholder="https://github.com/owner/repository/pull/42"
+                autocomplete="off"
+              /><button id="start-button" class="primary" type="submit">
+                Review pull request
+              </button>
+            </div>
+            <div class="form-bottom">
+              <label class="checkbox"
+                ><input id="post-comment" type="checkbox" checked /> Post the
+                report link on the pull request</label
+              ><span id="repo-hint">Sign in to connect your repository.</span>
+            </div>
+          </form>
+        </section>
+        <section class="stats" aria-label="Workspace review statistics">
+          <div class="stat">
+            <span>Recent reviews</span><strong id="stat-total">—</strong
+            ><small>Latest 30 workflow runs</small>
+          </div>
+          <div class="stat">
+            <span>Completed workflows</span><strong id="stat-complete">—</strong
+            ><small>Includes policy-gate outcomes</small>
+          </div>
+          <div class="stat">
+            <span>In progress</span><strong id="stat-active">—</strong
+            ><small>Queued or running</small>
+          </div>
+          <div class="stat accent">
+            <span>Your code stays yours</span
+            ><strong class="text-stat">Private workspace</strong
+            ><small>Reports require sign-in</small>
+          </div>
+        </section>
+        <section id="report-section" hidden aria-label="Review report">
+          <div class="report-toolbar">
+            <div>
+              <div class="eyebrow" id="report-label">REVIEW REPORT</div>
+              <h2 id="report-title">Review results</h2>
+            </div>
+            <div class="report-actions">
+              <button id="copy-link" class="secondary">Copy report link</button
+              ><button id="download-json" class="secondary">
+                Download JSON</button
+              ><button id="download-md" class="secondary">
+                Download Markdown
+              </button>
+            </div>
+          </div>
+          <div id="report-banner" class="report-banner"></div>
+          <div id="report-summary" class="report-summary"></div>
+          <div class="report-grid">
+            <div>
+              <div class="findings-heading">
+                <h3>
+                  Findings <span id="finding-count" class="count">0</span>
+                </h3>
+                <label
+                  >Severity
+                  <select id="severity">
+                    <option value="all">All severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select></label
+                >
+              </div>
+              <div id="findings"></div>
+            </div>
+            <aside class="report-details">
+              <section class="panel">
+                <h3>Review coverage</h3>
+                <div id="coverage"></div>
+              </section>
+              <section class="panel">
+                <h3>Run details</h3>
+                <dl id="run-details"></dl>
+              </section>
+            </aside>
+          </div>
+        </section>
+        <section class="panel history">
+          <div class="history-heading">
+            <div>
+              <h2>Recent reviews</h2>
+              <p>Trace every report to the exact change reviewed.</p>
+            </div>
+            <button id="refresh" class="secondary">Refresh</button>
+          </div>
+          <div id="pending" class="pending" hidden role="status"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pull request / workflow</th>
+                  <th>Status</th>
+                  <th>Started</th>
+                  <th>Report</th>
+                </tr>
+              </thead>
+              <tbody id="runs"></tbody>
+            </table>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon">⌕</span>
+            <h3>Your next review starts here</h3>
+            <p>
+              Sign in and submit a pull request, or explore a sample report.
+            </p>
+            <button id="empty-demo" class="secondary">Explore the demo</button>
+          </div>
+        </section>
+        <footer>
+          ReviewForge <span>AI-assisted review. Human judgment.</span
+          ><span>Eligible code is sent to your configured model provider.</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="login-dialog">
+      <form id="login-form">
+        <div class="eyebrow">PRIVATE WORKSPACE</div>
+        <h2>Welcome to ReviewForge.</h2>
+        <p>
+          Use your team's workspace password to start reviews and open saved
+          reports.
+        </p>
+        <label for="password">Workspace password</label
+        ><input
+          id="password"
+          type="password"
+          required
+          autocomplete="current-password"
+        />
+        <p id="login-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="cancel-login" type="button" class="secondary">
+            Cancel</button
+          ><button type="submit" class="primary">Sign in</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

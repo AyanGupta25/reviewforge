@@ -11,6 +11,20 @@ without editing your code or executing your project.
 - Use provider-native structured output and optional finding verification.
 - Control input sizes, request counts, retries, and deadlines.
 - Run manual GitHub workflows for build checks and PR review artifacts.
+- Start a web dashboard, inspect saved private reports, and optionally post a PR report link.
+
+## Web interface
+
+From the project folder, with Node.js 24 installed:
+
+```powershell
+cmd /c review-web
+```
+
+Open <http://localhost:3000> and select **View example report**. The synthetic demo
+needs no credentials. For live PR review, Vercel deployment, private report
+storage, and optional GitHub comments, follow [web setup](web/README.md).
+The website dispatches the existing Python engine through GitHub Actions.
 
 ## Install
 
@@ -79,12 +93,17 @@ your account is on the Free plan. See [Groq limits](https://console.groq.com/doc
 - [Configuration and reports](docs/reviewforge/CONFIGURATION.md)
 - [Architecture](docs/reviewforge/ARCHITECTURE.md)
 - [Evaluation](docs/reviewforge/EVALUATION.md)
+- [Web implementation plan](docs/reviewforge/WEB_IMPLEMENTATION_PLAN.md)
+- [Interview guide](docs/reviewforge/INTERVIEW_GUIDE.md)
+- [Test cases](docs/reviewforge/TEST_CASES.md)
 - [Acceptance results](docs/reviewforge/ACCEPTANCE.md)
 - [Contributing](CONTRIBUTING.md)
 
-The implementation has automated engineering checks. Model accuracy and hosted
-GitHub execution require independent live validation; an empty findings list
-does not certify correctness or security.
+The core has passed automated tests and a hosted build matrix. The new web flow
+has local and mocked-service checks; production deployment and a real PR-link
+publication still require the external setup in the web guide. Full model
+accuracy evaluation remains outstanding. An empty findings list does not certify
+correctness or security.
 
 ## License
 

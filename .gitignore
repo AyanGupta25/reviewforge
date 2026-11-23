@@ -6,6 +6,7 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+.pytest-tmp/
 .vscode/
 .DS_Store
 build/
@@ -23,3 +24,7 @@ dist/
 evaluation-live/
 evaluation-offline/
 first-live-review.*
+.local-archive/
+.vercel/
+node_modules/
+.env.local

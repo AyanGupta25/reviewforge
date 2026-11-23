@@ -1,28 +1,29 @@
 # Implementation status
 
-ReviewForge is a standalone Python product with its own `reviewforge` package,
-console command, version 0.1.0, test suite, minimal runtime dependency manifest,
-documentation, evaluation harness, and manual GitHub workflows.
+## Implemented
 
-The active runtime uses the standard library and LiteLLM. Obsolete code, website
-assets, release tooling, and unrelated tests are kept only in an excluded local
-archive. Applicable license and attribution are retained in LICENSE.txt and
-UPSTREAM_NOTICES.md; dependency licenses must also remain intact.
+- Standalone Python CLI and read-only committed snapshot review engine.
+- Structured findings, local evidence checks, bounded requests, optional verification, and coverage-aware JSON/Markdown/terminal reports.
+- Evaluation fixtures and human-scoring harness.
+- Manual GitHub build and PR-review workflows.
+- Vercel-compatible dashboard and Node API: shared-workspace sessions, PR submission, progress/history, report filtering, and downloads.
+- Private report publisher and optional bot-owned PR link-comment update, separate from inference credentials.
+- Local launch using `cmd /c review-web`; explicitly synthetic demo works without credentials.
 
-The prepared demo now has a successful live Gemini report: complete coverage,
-one finding, one request, and no provider errors. This is a connectivity and
-single-case smoke check, not a full accuracy benchmark.
+## Verified evidence
 
-Remaining work before calling the hosted release validated:
+- The earlier uploaded core passed the four-job hosted Windows/Ubuntu build matrix on commit `1300851`.
+- The prepared Gemini demo previously completed successfully. This is a single-case smoke check, not an accuracy benchmark.
+- Current local Python suite: 125 passed, 4 skipped. Node API tests: 12 passed. Wheel build and web asset checks passed.
+- Web API and publisher tests use mocked GitHub calls; they do not prove external deployment or actual comment publication.
 
-1. Run the labeled live evaluation and review the findings against its labels.
-2. Initialize the main Git repository and upload to the chosen GitHub repository.
-3. Configure a provider secret and variables, then execute the hosted build and
-   PR-review workflows against a real pull request.
+## External setup and validation remaining
 
-No main-repository initialization, remote upload, hosted workflow run, automatic
-code change, public comment, merge, or deployment has been performed by the agent.
+- Import `web` into Vercel and configure the production URL and server environment.
+- Configure a separate private reports repository and narrowly scoped publishing/read credentials.
+- Execute a real hosted web-dispatched PR review and confirm authenticated report viewing and the requested PR comment.
+- Run and human-score the full live model evaluation suite.
 
-See [acceptance](ACCEPTANCE.md), [usage](README.md), [architecture](ARCHITECTURE.md),
-and [evaluation](EVALUATION.md). The standalone migration is verified separately
-from historical checks run before the active package was extracted.
+No claim is made that a live website or new PR comment has already been published. Commit timestamps remain accurate. Required Apache license and attribution are retained. The superseded transformation plan and old status snapshot were preserved in ignored `.local-archive/historical-plans/`.
+
+See [web setup](../../web/README.md), [architecture](ARCHITECTURE.md), and [evaluation](EVALUATION.md).

@@ -1,4 +1,5 @@
 name: ReviewForge manual PR review
+run-name: 'ReviewForge PR #${{ inputs.pr_number }} · ${{ inputs.request_id }}'
 
 on:
   workflow_dispatch:
@@ -7,10 +8,23 @@ on:
         description: Pull request number in this repository
         required: true
         type: string
+      request_id:
+        description: Optional dashboard correlation ID
+        required: false
+        type: string
+      post_comment:
+        description: Post or update a PR comment linking the saved web report
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
+
+concurrency:
+  group: reviewforge-pr-${{ inputs.pr_number }}
+  cancel-in-progress: false
 
 jobs:
   review:
@@ -48,6 +62,16 @@ jobs:
           path: ${{ runner.temp }}/reviewforge-reports/
           if-no-files-found: warn
           retention-days: 7
+      - name: Publish private web report and optional PR link
+        if: ${{ always() && vars.REVIEWFORGE_WEB_URL != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWFORGE_REPORTS_TOKEN: ${{ secrets.REVIEWFORGE_REPORTS_TOKEN }}
+          REVIEWFORGE_REPORTS_REPOSITORY: ${{ vars.REVIEWFORGE_REPORTS_REPOSITORY }}
+          REVIEWFORGE_WEB_URL: ${{ vars.REVIEWFORGE_WEB_URL }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          POST_COMMENT: ${{ inputs.post_comment }}
+        run: python scripts/publish_web_report.py
       - name: Preserve review outcome
         if: always()
         shell: python
