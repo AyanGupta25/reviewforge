@@ -4,10 +4,9 @@ This guide separates software behavior tests from real AI quality tests. Start w
 
 ## 1. Run the existing automated tests
 
-Open VS Code -> Terminal -> New Terminal -> PowerShell:
+Open the ReviewForge repository in VS Code -> Terminal -> New Terminal -> PowerShell. Run from the repository root:
 
 ```powershell
-cd "C:\Users\HP\OneDrive\Documents\GenAi\aider"
 .\.venv\Scripts\python.exe -m pytest tests/review -q
 ```
 

@@ -93,6 +93,6 @@ Do not mark these hosted steps complete until they have actually run. A local de
 - Workflow failure can mean a high-severity finding tripped the policy gate, publication failed, or setup failed. Read the actual report and logs to distinguish them.
 - No automatic target code execution, patch application, merges, or inline diff comments.
 
-Implementation plan: [WEB_IMPLEMENTATION_PLAN.md](../docs/reviewforge/WEB_IMPLEMENTATION_PLAN.md).
+Architecture: [ARCHITECTURE.md](../docs/reviewforge/ARCHITECTURE.md).
 
 Official references: [Vercel Node runtime](https://vercel.com/docs/functions/runtimes/node-js), [GitHub comments](https://docs.github.com/en/rest/issues/comments), [GitHub contents](https://docs.github.com/en/rest/repos/contents).

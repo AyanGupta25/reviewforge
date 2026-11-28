@@ -1,0 +1,21 @@
+{
+  "folders": [
+    {
+      "name": "ReviewForge",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "${activeEditorShort}${separator}ReviewForge${separator}${appName}",
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.egg-info": true,
+      ".venv": true,
+      ".local-archive": true,
+      ".pytest_cache": true,
+      ".pytest-tmp": true,
+      "build": true,
+      "dist": true
+    }
+  }
+}

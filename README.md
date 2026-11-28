@@ -3,6 +3,8 @@
 AI-assisted pull request reviews from your terminal. Review committed Git changes
 without editing your code or executing your project.
 
+For an interview or first demonstration, start with [START_HERE.md](START_HERE.md).
+
 ## Features
 
 - Review merge-base-to-head snapshots with immutable commit references.
@@ -89,15 +91,13 @@ your account is on the Free plan. See [Groq limits](https://console.groq.com/doc
 
 ## Documentation
 
-- [Setup and usage](docs/reviewforge/README.md)
 - [Configuration and reports](docs/reviewforge/CONFIGURATION.md)
 - [Architecture](docs/reviewforge/ARCHITECTURE.md)
 - [Evaluation](docs/reviewforge/EVALUATION.md)
-- [Web implementation plan](docs/reviewforge/WEB_IMPLEMENTATION_PLAN.md)
 - [Interview guide](docs/reviewforge/INTERVIEW_GUIDE.md)
 - [Test cases](docs/reviewforge/TEST_CASES.md)
-- [Acceptance results](docs/reviewforge/ACCEPTANCE.md)
-- [Contributing](CONTRIBUTING.md)
+- [Current implementation status](docs/reviewforge/IMPLEMENTATION_STATUS.md)
+- [Web setup and deployment](web/README.md)
 
 The core has passed automated tests and a hosted build matrix. The new web flow
 has local and mocked-service checks; production deployment and a real PR-link

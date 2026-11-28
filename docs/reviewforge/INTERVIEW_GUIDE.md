@@ -498,11 +498,9 @@ A generated suggestion can be wrong. Applying changes introduces a separate muta
 
 ## 14. Hands-on demonstration for an interview
 
-From VS Code's PowerShell terminal:
+Open the ReviewForge repository in VS Code, then open a PowerShell terminal at its root:
 
 ```powershell
-cd "C:\Users\HP\OneDrive\Documents\GenAi\aider"
-
 # Show the available commands.
 .\.venv\Scripts\reviewforge.exe --help
 

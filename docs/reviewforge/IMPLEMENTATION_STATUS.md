@@ -27,3 +27,9 @@
 No claim is made that a live website or new PR comment has already been published. Commit timestamps remain accurate. Required Apache license and attribution are retained. The superseded transformation plan and old status snapshot were preserved in ignored `.local-archive/historical-plans/`.
 
 See [web setup](../../web/README.md), [architecture](ARCHITECTURE.md), and [evaluation](EVALUATION.md).
+
+## Interview workspace cleanup (11 December 2026)
+
+The local main folder is now named reviewforge. START_HERE.md links to the retained interview guide, test cases, architecture, and web setup. Superseded setup/results/planning documents, old contribution/release notes, legacy source/workflows, and generated build output are preserved in ignored .local-archive/interview-cleanup-20261211/. Required notices, working code, tests, and build configuration remain active.
+
+After relocation: 125 Python tests passed, 4 skipped; all 12 Node API tests passed; demo dry-run and local web asset requests passed. The source distribution built and was checked to exclude archives, the virtual environment, and Git metadata. No model request was made for these checks.
