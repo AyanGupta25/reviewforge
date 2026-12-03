@@ -188,3 +188,24 @@ test("GitHub raw errors and credentials do not reach response", async () => {
     false,
   );
 });
+
+for (const [name, minimum] of [
+  ["REVIEWFORGE_WEB_PASSWORD", 24],
+  ["REVIEWFORGE_SESSION_SECRET", 32],
+]) {
+  test(`setup diagnostics identify ${name} without exposing secrets`, async () => {
+    for (const value of ["", "x".repeat(minimum - 1)]) {
+      const config = { ...env, [name]: value };
+      const result = await run(request("session"), null, config);
+      assert.equal(result.status, 503);
+      const body = await result.text();
+      assert.ok(body.includes(name));
+      assert.ok(body.includes(value ? `at least ${minimum}` : "is missing"));
+      for (const secret of [config.REVIEWFORGE_WEB_PASSWORD, config.REVIEWFORGE_SESSION_SECRET, config.REVIEWFORGE_GITHUB_TOKEN]) {
+        if (secret) assert.equal(body.includes(secret), false);
+      }
+    }
+    const config = { ...env, [name]: "x".repeat(minimum) };
+    assert.equal((await run(request("session", { cookie: "" }), null, config)).status, 401);
+  });
+}

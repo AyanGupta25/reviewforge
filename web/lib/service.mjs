@@ -55,15 +55,19 @@ export async function handle(
   }
   if (request.method !== "GET" && request.headers.get("origin") !== origin)
     return json({ error: "Request origin refused." }, 403);
-  if (
-    !env.REVIEWFORGE_WEB_PASSWORD ||
-    env.REVIEWFORGE_WEB_PASSWORD.length < 24 ||
-    !env.REVIEWFORGE_SESSION_SECRET ||
-    env.REVIEWFORGE_SESSION_SECRET.length < 32
-  )
+  const setupIssues = [];
+  for (const [name, minimum] of [
+    ["REVIEWFORGE_WEB_PASSWORD", 24],
+    ["REVIEWFORGE_SESSION_SECRET", 32],
+  ]) {
+    if (!env[name]) setupIssues.push(`${name} is missing`);
+    else if (env[name].length < minimum)
+      setupIssues.push(`${name} needs at least ${minimum} characters`);
+  }
+  if (setupIssues.length)
     return json(
       {
-        error: "Live workspace is not configured. You can still open the demo.",
+        error: `Vercel setup required: ${setupIssues.join("; ")}. Save these variables for Production and redeploy.`,
       },
       503,
     );
