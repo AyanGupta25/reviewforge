@@ -6,12 +6,14 @@ const assets = {
   "/report": "index.html",
   "/index.html": "index.html",
   "/app.js": "app.js",
+  "/session.mjs": "session.mjs",
   "/style.css": "style.css",
   "/demo.json": "demo.json",
 };
 const types = {
   html: "text/html",
   js: "text/javascript",
+  mjs: "text/javascript",
   css: "text/css",
   json: "application/json",
 };

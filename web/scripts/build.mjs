@@ -1,6 +1,12 @@
 import { readFile } from "node:fs/promises";
 // Buildless UI: validate required deployment assets and synthetic demo before deployment.
-for (const file of ["index.html", "app.js", "style.css", "demo.json"]) {
+for (const file of [
+  "index.html",
+  "app.js",
+  "session.mjs",
+  "style.css",
+  "demo.json",
+]) {
   const text = await readFile(
     new URL("../public/" + file, import.meta.url),
     "utf8",

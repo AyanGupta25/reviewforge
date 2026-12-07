@@ -1,3 +1,5 @@
+import { restoreSession } from "/session.mjs";
+
 const $ = (id) => document.getElementById(id);
 let signedIn = false,
   runs = [],
@@ -43,7 +45,11 @@ async function api(op, body, query = "") {
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+  if (!response.ok) {
+    const error = new Error(data.error || "Request failed.");
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 function link(text, url) {
@@ -58,19 +64,26 @@ function showLogin() {
   $("login-dialog").showModal();
 }
 async function session() {
-  try {
-    const data = await api("session");
-    signedIn = true;
-    $("repo-hint").textContent = data.repository;
-    $("pr-url").placeholder = `https://github.com/${data.repository}/pull/42`;
-    $("auth-button").textContent = "Sign out";
-    $("access-state").textContent = "Signed in";
-    await refresh();
-  } catch {
-    signedIn = false;
-    $("auth-button").textContent = "Sign in";
-    $("access-state").textContent = "Preview mode";
-  }
+  return restoreSession({
+    readSession: () => api("session"),
+    loadReviews: refresh,
+    onAuthenticated(data) {
+      signedIn = true;
+      $("repo-hint").textContent = data.repository;
+      $("pr-url").placeholder = `https://github.com/${data.repository}/pull/42`;
+      $("auth-button").textContent = "Sign out";
+      $("access-state").textContent = "Signed in";
+    },
+    onUnauthenticated(error) {
+      signedIn = false;
+      $("auth-button").textContent = "Sign in";
+      $("access-state").textContent = "Preview mode";
+      if (error.status !== 401) notice(error.message, true);
+    },
+    onError(error) {
+      notice(error.message, true);
+    },
+  });
 }
 async function refresh() {
   if (!signedIn) {
@@ -338,10 +351,14 @@ $("login-form").onsubmit = async (event) => {
   event.preventDefault();
   try {
     await api("login", { password: $("password").value });
+    notice("");
+    const active = await session();
+    if (!active)
+      throw new Error(
+        "Sign-in could not be saved. Allow cookies for this site and try again.",
+      );
     $("password").value = "";
     $("login-dialog").close();
-    notice("");
-    await session();
     const id = new URL(location.href).searchParams.get("id");
     if (id) await openReport(id);
   } catch (error) {

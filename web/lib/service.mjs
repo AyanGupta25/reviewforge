@@ -101,7 +101,10 @@ export async function handle(
       !env.REVIEWFORGE_GITHUB_TOKEN
     )
       return json(
-        { error: "Configure the server GitHub token and repository." },
+        {
+          error:
+            "Configure REVIEWFORGE_GITHUB_TOKEN and REVIEWFORGE_REPOSITORY in Vercel Production, then redeploy.",
+        },
         503,
       );
 
