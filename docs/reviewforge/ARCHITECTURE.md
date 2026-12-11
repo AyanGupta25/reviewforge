@@ -28,9 +28,7 @@ Native output capability detection follows [LiteLLM structured output documentat
 
 Trusted configuration is optional user JSON or an explicit path. The repository supplies no trusted prompt, commands, or executable configuration. Recognizable secrets are filtered before dispatch and output. Diagnostics do not print raw provider/Git errors. Report writes are explicit and atomic; tracked target files, metadata directories, and symlink destinations are refused.
 
-The manual CI helper installs only default-branch tool code, looks up a PR using the GitHub API, fetches exact objects into a separate empty data repository, verifies the PR head, and calls the same CLI. It renders Markdown and terminal logs from the same JSON report without duplicate model calls. A separate optional publishing step stores a sanitized report in a private repository and creates or updates a bot-owned PR comment with its authenticated web URL. No target code is checked out or executed.
-
-The Vercel web workspace is a buildless frontend plus a small Node API. Signed HttpOnly sessions protect workflow dispatch, history, and private report reads. The API only dispatches the configured trusted workflow and repository. Long-running Python reviews stay in GitHub Actions. See [web setup](../../web/README.md) for credentials, storage privacy, deployment, and verification limits.
+The manual CI helper installs only default-branch tool code, looks up a PR using the GitHub API, fetches exact objects into a separate empty data repository, verifies the PR head, and calls the same CLI. It renders Markdown and terminal logs from the same JSON report without duplicate model calls. Reports are uploaded as GitHub Actions artifacts. The workflow uses read-only GitHub permissions and does not post comments, check out target code, or execute it.
 
 ## Development validation
 

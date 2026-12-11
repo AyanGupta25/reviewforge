@@ -29,7 +29,7 @@ If `user` is `None`, the new code raises `AttributeError`. A useful review findi
 
 ReviewForge reads the old and new committed code, asks the model to look for concrete introduced or exposed defects, and checks that the finding points to supplied evidence. It does not run this function to establish that the bug occurs. A developer must assess the finding.
 
-The current product has a command-line interface, manual GitHub Actions workflows, and a Vercel-compatible web dashboard. The dashboard implementation supports private report viewing and optional PR report-link comments; production hosting and a real web-dispatched PR run still need external setup. Locally, the CLI can review committed changes without a GitHub pull request. In GitHub Actions, a PR number selects the snapshots to review.
+The current product is a Python command-line application with manual GitHub Actions workflows. Locally, the CLI reviews committed changes without requiring a GitHub pull request. In GitHub Actions, a PR number selects the snapshots to review. Reports appear in the terminal and can be saved as Markdown or JSON; hosted reports are downloadable workflow artifacts.
 
 ### Your 30-second interview introduction
 
@@ -310,9 +310,9 @@ There are two different manual workflows:
 1. **ReviewForge build checks:** tests and packaging on Windows and Ubuntu with Python 3.12 and 3.13. It does not need a model key.
 2. **ReviewForge manual PR review:** accepts a PR number, retrieves exact Git objects into a separate data repository, runs the reviewer, and uploads report artifacts.
 
-The PR workflow uses trusted default-branch tool code, verifies the head snapshot, and avoids executing the PR's project code. It creates reports and can optionally publish a private web report and post or update a report-link comment. It does not post inline diff findings, merge the PR, or automatically fix findings.
+The PR workflow uses trusted default-branch tool code, verifies the head snapshot, and avoids executing the PR's project code. It creates reports and uploads workflow artifacts. It does not publish a website, post comments, merge the PR, or automatically fix findings.
 
-GitHub upload means the source code is hosted. It does not mean a web application has been deployed.
+GitHub hosts the source code and can run the manual workflows. Demonstrate the product using the terminal launcher and generated reports.
 
 ## 10. Testing and evaluation: what is actually proven?
 
@@ -457,7 +457,7 @@ Practice tracing `cli.main -> build_plan -> review -> provider.complete -> valid
 
 ### 20. What would you improve next?
 
-> Complete live labeled evaluation first. Then improve context selection based on missed cases, validate a hosted real-PR review, and consider a web interface. Inline comments, automatic fixes, and larger semantic retrieval would be separate extensions requiring their own checks.
+> Complete live labeled evaluation first. Then improve context selection based on missed cases and validate a hosted real-PR review. Inline comments, automatic fixes, and larger semantic retrieval would be separate extensions requiring their own checks.
 
 ### 21. What was your contribution?
 
@@ -472,10 +472,6 @@ Before an interview, replace that answer with a truthful account of your own dec
 ### How would you scale this into a hosted service?
 
 Proposed design: authenticated users submit review jobs; a queue assigns them to workers; workers retrieve immutable snapshots and run the existing engine; a database stores job metadata; object storage holds reports; a frontend polls job status. Add per-user quotas, cancellation, access checks, retention settings, and concurrency controls. These service components are not implemented today.
-
-### How would you build a web interface?
-
-Keep provider credentials on the backend. The browser submits a repository/PR reference to an authenticated backend, which authorizes access and starts a review. The browser displays status, coverage, and findings. Avoid putting API keys in JavaScript or treating arbitrary user URLs as safe fetch targets.
 
 ### Would a vector database help?
 
@@ -549,7 +545,7 @@ Before the interview, implement or modify one small behavior yourself and explai
 - **No model training:** inference and prompt engineering only.
 - **No vector database:** deterministic Git/context selection.
 - **No model execution tools:** bounded review pipeline.
-- **No automatic fixes, merges, or inline diff comments.** A web dashboard and optional report-link comment publisher are implemented; external production setup remains.
+- **Interface:** terminal commands and Markdown/JSON reports. No active website, automatic fixes, merges, or PR comment publisher.
 - **Key distinction:** valid structure and real line evidence do not prove semantic correctness.
 - **Evidence:** 116 local tests passed with 4 Windows skips; uploaded four-job hosted build passed; one live Gemini demo succeeded.
 - **Outstanding validation:** full live accuracy evaluation with human scoring and a confirmed hosted live PR review.

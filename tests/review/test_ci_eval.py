@@ -90,8 +90,8 @@ def test_workflow_trust_and_pinning():
     path = ROOT / ".github/workflows/reviewforge.yml"
     workflow = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
     assert set(workflow["on"]) == {"workflow_dispatch"}
-    assert workflow["permissions"] == {"contents": "read", "pull-requests": "write"}
-    assert workflow["on"]["workflow_dispatch"]["inputs"]["post_comment"]["default"] == "false"
+    assert workflow["permissions"] == {"contents": "read", "pull-requests": "read"}
+    assert set(workflow["on"]["workflow_dispatch"]["inputs"]) == {"pr_number"}
     job = workflow["jobs"]["review"]
     assert "default_branch" in job["if"]
     for step in job["steps"]:

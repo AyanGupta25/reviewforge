@@ -25,6 +25,3 @@ evaluation-live/
 evaluation-offline/
 first-live-review.*
 .local-archive/
-.vercel/
-node_modules/
-.env.local

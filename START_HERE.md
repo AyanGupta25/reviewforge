@@ -7,19 +7,16 @@ ReviewForge reads committed Git changes, asks an existing AI model for potential
 1. [Interview guide](docs/reviewforge/INTERVIEW_GUIDE.md): basics, architecture, questions, and answers.
 2. [Test cases](docs/reviewforge/TEST_CASES.md): reproducible inputs and expected results.
 3. [Architecture](docs/reviewforge/ARCHITECTURE.md): the pipeline and implementation decisions.
-4. [Web setup](web/README.md): local dashboard and Vercel deployment.
 
 Open `ReviewForge.code-workspace` in VS Code. Run commands below from the main project folder, `reviewforge`.
 
-## Demonstrate the interface without an API key
-
-Requires Node.js 24:
+## Check the review plan without an API key
 
 ```powershell
-cmd /c review-web
+cmd /c review-gemini --dry-run
 ```
 
-Open <http://localhost:3000> and select **View example report**. This is explicitly synthetic demo data; no model request occurs. The terminal must remain running. Ctrl+C stops the server.
+This reads the prepared committed change and prints a review plan in the terminal. It makes no model request.
 
 ## Show the real prepared code change
 
@@ -43,17 +40,15 @@ Open `.venv/first-live-review.md` and use **Ctrl+Shift+V** for Markdown preview.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/review -q
-node --test web/tests/*.test.mjs
 ```
 
-These automated tests use controlled responses and do not consume model API credits. Passing them is different from measuring real model accuracy. Full labeled live evaluation and an externally configured web/PR publishing run remain separate checks.
+These automated tests use controlled responses and do not consume model API credits. Passing them is different from measuring real model accuracy. Full labeled live evaluation and a confirmed hosted live PR review remain separate checks.
 
 ## Main project folders
 
 | Folder/file | Why it is kept |
 | --- | --- |
 | `reviewforge/` | Python review engine and CLI |
-| `web/` | Dashboard, server API, tests, and deployment instructions |
 | `scripts/` | Demo launcher, GitHub integration, evaluation, and packaging checks |
 | `tests/` | Automated behavior tests and labeled evaluation fixtures |
 | `docs/reviewforge/` | Interview guide, test cases, architecture, configuration, evaluation, and current status |
@@ -66,4 +61,4 @@ These automated tests use controlled responses and do not consume model API cred
 
 Historical plans, duplicate setup documentation, old release/contribution notes, legacy source/workflows, and generated build output are preserved under ignored `.local-archive/`. They are not needed for the demonstration and are not part of the active project. The virtual environment and local review reports are also untracked.
 
-Keep the license and notices intact. Keep API keys out of Git and screenshots. For live hosting, follow `web/README.md`; a locally working dashboard does not establish that Vercel and private report storage have been configured.
+Keep the license and notices intact. Keep API keys out of Git and screenshots. The active product is the Python terminal reviewer and its manual GitHub Actions integration.

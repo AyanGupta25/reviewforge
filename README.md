@@ -13,20 +13,6 @@ For an interview or first demonstration, start with [START_HERE.md](START_HERE.m
 - Use provider-native structured output and optional finding verification.
 - Control input sizes, request counts, retries, and deadlines.
 - Run manual GitHub workflows for build checks and PR review artifacts.
-- Start a web dashboard, inspect saved private reports, and optionally post a PR report link.
-
-## Web interface
-
-From the project folder, with Node.js 24 installed:
-
-```powershell
-cmd /c review-web
-```
-
-Open <http://localhost:3000> and select **View example report**. The synthetic demo
-needs no credentials. For live PR review, Vercel deployment, private report
-storage, and optional GitHub comments, follow [web setup](web/README.md).
-The website dispatches the existing Python engine through GitHub Actions.
 
 ## Install
 
@@ -97,13 +83,11 @@ your account is on the Free plan. See [Groq limits](https://console.groq.com/doc
 - [Interview guide](docs/reviewforge/INTERVIEW_GUIDE.md)
 - [Test cases](docs/reviewforge/TEST_CASES.md)
 - [Current implementation status](docs/reviewforge/IMPLEMENTATION_STATUS.md)
-- [Web setup and deployment](web/README.md)
 
-The core has passed automated tests and a hosted build matrix. The new web flow
-has local and mocked-service checks; production deployment and a real PR-link
-publication still require the external setup in the web guide. Full model
-accuracy evaluation remains outstanding. An empty findings list does not certify
-correctness or security.
+The terminal reviewer has passed automated tests and hosted build checks. The
+prepared Gemini demo completed a real review. Full model accuracy evaluation
+and a confirmed hosted live PR review remain separate validation tasks. An empty
+findings list does not certify correctness or security.
 
 ## License
 
