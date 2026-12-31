@@ -89,6 +89,10 @@ prepared Gemini demo completed a real review. Full model accuracy evaluation
 and a confirmed hosted live PR review remain separate validation tasks. An empty
 findings list does not certify correctness or security.
 
+## Author
+
+Created and maintained by **Ayan Gupta** ([AyanGupta25/reviewforge](https://github.com/AyanGupta25/reviewforge)).
+
 ## License
 
 Distributed under [Apache-2.0](LICENSE.txt). Required attribution for reused code

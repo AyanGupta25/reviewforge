@@ -3,6 +3,7 @@
 name = "reviewforge"
 version = "0.1.0"
 description = "Read-only AI pull request reviews with grounded findings and coverage reports"
+authors = [{ name = "Ayan Gupta", email = "ayancreatorgupta@gmail.com" }]
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE.txt", "UPSTREAM_NOTICES.md"]
@@ -23,6 +24,10 @@ dynamic = ["dependencies", "optional-dependencies"]
 
 [project.scripts]
 reviewforge = "reviewforge.cli:main"
+
+[project.urls]
+Repository = "https://github.com/AyanGupta25/reviewforge"
+Issues = "https://github.com/AyanGupta25/reviewforge/issues"
 
 [tool.setuptools.dynamic]
 dependencies = { file = "requirements.txt" }

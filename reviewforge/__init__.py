@@ -7,5 +7,6 @@ try:
 except PackageNotFoundError:
     __version__ = "0.1.0"
 
+__author__ = "Ayan Gupta"
 SCHEMA_VERSION = "1.1"
 PROMPT_VERSION = "1.1"
